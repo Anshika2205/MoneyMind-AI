@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign up – MoneyMind AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body class="auth-body">
+  <div class="auth-wrap">
+    <div class="auth-side">
+      <a href="index.html" class="logo light"><span class="logo-icon"><i class="fa-solid fa-wallet"></i></span> MoneyMind <span class="logo-ai">AI</span></a>
+      <div class="auth-side-content">
+        <h2>Start your money journey today.</h2>
+        <p>Join 12,000+ users mastering their finances with AI.</p>
+        <ul class="auth-list">
+          <li><i class="fa-solid fa-circle-check"></i> Free forever plan</li>
+          <li><i class="fa-solid fa-circle-check"></i> No credit card required</li>
+          <li><i class="fa-solid fa-circle-check"></i> Setup in 30 seconds</li>
+        </ul>
+      </div>
+      <p class="muted small">© 2026 MoneyMind AI</p>
+    </div>
+    <div class="auth-main">
+      <div class="auth-card">
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to home</a>
+        <h1>Create your account</h1>
+        <p class="muted">It's free. No credit card needed.</p>
+
+        <form id="registerForm" class="auth-form" novalidate>
+          <div class="field">
+            <label>Full name</label>
+            <div class="input-icon"><i class="fa-solid fa-user"></i>
+              <input type="text" id="name" placeholder="Aarav Sharma" required data-testid="register-name-input" />
+            </div>
+            <p class="error" id="nameErr"></p>
+          </div>
+          <div class="field">
+            <label>Email address</label>
+            <div class="input-icon"><i class="fa-solid fa-envelope"></i>
+              <input type="email" id="email" placeholder="you@example.com" required data-testid="register-email-input" />
+            </div>
+            <p class="error" id="emailErr"></p>
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <div class="input-icon"><i class="fa-solid fa-lock"></i>
+              <input type="password" id="password" placeholder="At least 6 characters" required data-testid="register-password-input" />
+              <button type="button" class="toggle-pwd" data-target="password"><i class="fa-solid fa-eye"></i></button>
+            </div>
+            <p class="error" id="passwordErr"></p>
+          </div>
+          <div class="field">
+            <label>Confirm password</label>
+            <div class="input-icon"><i class="fa-solid fa-shield-halved"></i>
+              <input type="password" id="confirm" placeholder="Repeat password" required data-testid="register-confirm-input" />
+            </div>
+            <p class="error" id="confirmErr"></p>
+          </div>
+          <label class="check"><input type="checkbox" id="terms" required /> <span>I agree to the <a href="#" class="link">Terms</a> & <a href="#" class="link">Privacy Policy</a></span></label>
+          <button type="submit" class="btn btn-primary w-full" data-testid="register-submit-btn">Create account <i class="fa-solid fa-arrow-right"></i></button>
+        </form>
+
+        <p class="auth-foot">Already have an account? <a href="login.html" data-testid="goto-login-link">Log in</a></p>
+      </div>
+    </div>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

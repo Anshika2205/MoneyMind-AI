@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mock Checkout – MoneyMind AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <style>
+    .payment-card {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(16px);
+      border-radius: 24px;
+      padding: 32px;
+      max-width: 480px;
+      margin: 40px auto;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .payment-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .payment-header h1 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .plan-box {
+      background: rgba(37, 99, 235, 0.15);
+      border: 1px dashed #2563eb;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .plan-box strong {
+      color: #fff;
+      font-size: 16px;
+    }
+    .plan-box span {
+      font-size: 18px;
+      font-weight: 700;
+      color: #2563eb;
+    }
+    .mock-warning {
+      background: rgba(217, 119, 6, 0.15);
+      border: 1px solid #d97706;
+      border-radius: 12px;
+      color: #f59e0b;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 20px;
+      display: flex;
+      gap: 10px;
+    }
+    .mock-warning i {
+      font-size: 18px;
+      margin-top: 2px;
+    }
+    .btn-spin {
+      position: relative;
+    }
+  </style>
+</head>
+<body class="auth-body">
+  <div class="auth-wrap" style="justify-content: center; align-items: center; min-height: 100vh;">
+    <div class="payment-card">
+      <div class="payment-header">
+        <a href="index.html" class="logo" style="justify-content: center; margin-bottom: 12px;">
+          <span class="logo-icon"><i class="fa-solid fa-wallet"></i></span>
+          <span style="color:#fff;">MoneyMind <span class="logo-ai">AI</span></span>
+        </a>
+        <h1>Simulated Checkout</h1>
+        <p class="muted">Test checkout flow without real charge</p>
+      </div>
+
+      <div class="mock-warning">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <div>
+          <strong>Simulator Mode:</strong> This page simulates Stripe billing. Use any dummy card details below to test upgrading.
+        </div>
+      </div>
+
+      <div class="plan-box">
+        <div>
+          <strong id="planName">MoneyMind Pro Plan</strong>
+          <p class="muted small" style="margin:0;">Automatic monthly renewal</p>
+        </div>
+        <span id="planPrice">₹199/mo</span>
+      </div>
+
+      <form id="paymentForm" class="auth-form" novalidate>
+        <div class="field">
+          <label>Cardholder Name</label>
+          <div class="input-icon"><i class="fa-solid fa-user"></i>
+            <input type="text" id="cardName" placeholder="Aarav Sharma" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Card Number</label>
+          <div class="input-icon"><i class="fa-solid fa-credit-card"></i>
+            <input type="text" id="cardNumber" value="4242 4242 4242 4242" required />
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+          <div class="field">
+            <label>Expiry Date</label>
+            <div class="input-icon"><i class="fa-solid fa-calendar"></i>
+              <input type="text" id="cardExpiry" value="12/29" required />
+            </div>
+          </div>
+          <div class="field">
+            <label>CVV / CVC</label>
+            <div class="input-icon"><i class="fa-solid fa-lock"></i>
+              <input type="text" id="cardCvv" value="123" required />
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" id="payBtn" class="btn btn-primary w-full" style="margin-top: 10px;">
+          Pay and Subscribe
+        </button>
+        <a href="index.html#pricing" class="btn btn-ghost w-full" style="margin-top: 8px; text-align: center;">
+          Cancel payment
+        </a>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const plan = params.get('plan') || 'pro';
+    const userId = params.get('userId');
+
+    const planNameEl = document.getElementById('planName');
+    const planPriceEl = document.getElementById('planPrice');
+
+    if (plan === 'business') {
+      planNameEl.textContent = 'MoneyMind Business Plan';
+      planPriceEl.textContent = '₹499/mo';
+    } else {
+      planNameEl.textContent = 'MoneyMind Pro Plan';
+      planPriceEl.textContent = '₹199/mo';
+    }
+
+    document.getElementById('paymentForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const payBtn = document.getElementById('payBtn');
+      payBtn.disabled = true;
+      payBtn.textContent = 'Processing simulated payment...';
+
+      const session = MM.getSession();
+      if (!session || !session.token) {
+        MM.toast('Session expired. Please log in.', 'error');
+        setTimeout(() => { window.location.href = 'login.html'; }, 1500);
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/payment/verify-checkout', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${session.token}`
+          },
+          body: JSON.stringify({
+            sessionId: 'mock_session_' + Math.random().toString(36).slice(2, 10),
+            plan: plan
+          })
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+          // Update local session storage
+          session.tier = data.tier;
+          MM.setSession(session);
+
+          MM.toast('Simulated Payment Successful! Upgrading plan...', 'success');
+          setTimeout(() => {
+            window.location.href = 'dashboard.html?upgrade_success=1';
+          }, 1500);
+        } else {
+          payBtn.disabled = false;
+          payBtn.textContent = 'Pay and Subscribe';
+          MM.toast(data.error || 'Payment validation failed.', 'error');
+        }
+      } catch (err) {
+        console.error('Checkout verification failed:', err);
+        payBtn.disabled = false;
+        payBtn.textContent = 'Pay and Subscribe';
+        MM.toast('Server connection failed.', 'error');
+      }
+    });
+  </script>
+</body>
+</html>

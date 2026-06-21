@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoneyMind AI – Smart Expense & Budget Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar" data-testid="main-navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo" data-testid="logo-link">
+        <span class="logo-icon"><i class="fa-solid fa-wallet"></i></span>
+        <span>MoneyMind <span class="logo-ai">AI</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="login.html" class="btn btn-ghost" data-testid="nav-login-btn">Log in</a>
+        <a href="register.html" class="btn btn-primary" data-testid="nav-register-btn">Get Started Free</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="pill"><i class="fa-solid fa-sparkles"></i> AI-Powered Personal Finance</span>
+        <h1>Master your money with <span class="grad">MoneyMind AI</span></h1>
+        <p class="lead">Track expenses, plan budgets, smash savings goals, and get smart AI insights — all in one beautiful workspace built for students, freelancers, and professionals.</p>
+        <div class="hero-cta">
+          <a href="register.html" class="btn btn-primary btn-lg" data-testid="hero-cta-btn">Start tracking free <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="login.html" class="btn btn-outline btn-lg" data-testid="hero-login-btn">I already have an account</a>
+        </div>
+        <div class="hero-trust">
+          <div class="avatars">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <p>Loved by <strong>12,000+ users</strong> worldwide</p>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="card-float card-balance">
+          <p class="muted">Total Balance</p>
+          <h3>₹ 84,250.00</h3>
+          <p class="up"><i class="fa-solid fa-arrow-trend-up"></i> +12.4% this month</p>
+        </div>
+        <div class="card-float card-chart">
+          <div class="bars">
+            <span style="--h:40%"></span>
+            <span style="--h:65%"></span>
+            <span style="--h:50%"></span>
+            <span style="--h:80%"></span>
+            <span style="--h:60%"></span>
+            <span style="--h:90%"></span>
+          </div>
+          <p class="muted small">Monthly spend</p>
+        </div>
+        <div class="card-float card-ai">
+          <div class="ai-row">
+            <span class="ai-dot"><i class="fa-solid fa-robot"></i></span>
+            <div>
+              <p class="small bold">AI Insight</p>
+              <p class="muted small">You're spending 22% less on food this week. Nice!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Stats / Product Value Pillars -->
+  <section class="stats">
+    <div class="container stats-grid">
+      <div><h2><span data-counter="100">0</span>%</h2><p>Privacy & Security</p></div>
+      <div><h2>₹<span data-counter="0">0</span></h2><p>Free Forever</p></div>
+      <div><h2><span data-counter="1">0</span>s</h2><p>Instant Log Time</p></div>
+      <div><h2>24/<span data-counter="7">0</span></h2><p>AI Financial Insights</p></div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="pill">Features</span>
+        <h2>Everything you need to grow your money</h2>
+        <p class="muted">From daily expenses to long-term goals — MoneyMind brings clarity to every rupee.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card"><span class="icon-box blue"><i class="fa-solid fa-receipt"></i></span><h3>Expense Tracking</h3><p>Log every spend in seconds with categories, notes and instant search.</p></div>
+        <div class="feature-card"><span class="icon-box black"><i class="fa-solid fa-sack-dollar"></i></span><h3>Income Management</h3><p>Track salaries, side hustles and passive income — all in one place.</p></div>
+        <div class="feature-card"><span class="icon-box blue"><i class="fa-solid fa-chart-pie"></i></span><h3>Smart Budgets</h3><p>Set monthly limits and get notified before you overspend.</p></div>
+        <div class="feature-card"><span class="icon-box black"><i class="fa-solid fa-bullseye"></i></span><h3>Savings Goals</h3><p>Plan a trip, gadget, or emergency fund and watch progress in real time.</p></div>
+        <div class="feature-card"><span class="icon-box blue"><i class="fa-solid fa-chart-line"></i></span><h3>Reports & Charts</h3><p>Beautiful pie & bar charts to see where your money really goes.</p></div>
+        <div class="feature-card"><span class="icon-box black"><i class="fa-solid fa-wand-magic-sparkles"></i></span><h3>AI Insights</h3><p>Personalised tips that help you save more without thinking about it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how" class="section alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="pill">How it works</span>
+        <h2>From zero to financially clear in 3 steps</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="step-no">01</span><h3>Sign up free</h3><p>Create your secure account in under 30 seconds.</p></div>
+        <div class="step"><span class="step-no">02</span><h3>Add income & expenses</h3><p>Log your money flows — we'll categorise & visualise them.</p></div>
+        <div class="step"><span class="step-no">03</span><h3>Get AI insights</h3><p>Receive personal tips, alerts and budget suggestions every week.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="pill">Loved by users</span>
+        <h2>Real stories, real savings</h2>
+      </div>
+      <div id="dynamicTestimonials" class="testimonials">
+        <!-- JS renders first 3 stories here -->
+      </div>
+      <div class="text-center" style="text-align: center; margin-top: 30px;">
+        <a href="stories.html" id="toggleStoriesBtn" class="btn btn-outline" style="display: none;">Read More Stories <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="section alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="pill">Pricing</span>
+        <h2>Simple plans, no surprises</h2>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card"><h3>Free</h3><p class="price">₹0<span>/mo</span></p><ul><li><i class="fa-solid fa-check"></i> Expense & income tracking</li><li><i class="fa-solid fa-check"></i> 1 budget</li><li><i class="fa-solid fa-check"></i> 2 savings goals</li><li><i class="fa-solid fa-check"></i> Basic reports</li></ul><a href="register.html" class="btn btn-outline w-full">Get started</a></div>
+        <div class="price-card popular"><span class="badge">Most popular</span><h3>Pro</h3><p class="price">₹99<span>/mo</span></p><ul><li><i class="fa-solid fa-check"></i> Everything in Free</li><li><i class="fa-solid fa-check"></i> Unlimited budgets & goals</li><li><i class="fa-solid fa-check"></i> Advanced AI insights</li><li><i class="fa-solid fa-check"></i> Export reports (PDF/CSV)</li></ul><a href="register.html" class="btn btn-primary w-full">Start free trial</a></div>
+        <div class="price-card"><h3>Business</h3><p class="price">₹250<span>/2 mos</span></p><ul><li><i class="fa-solid fa-check"></i> Everything in Pro</li><li><i class="fa-solid fa-check"></i> Multi-wallet support</li><li><i class="fa-solid fa-check"></i> CSV report downloads</li><li><i class="fa-solid fa-check"></i> Priority support</li></ul><a href="register.html" class="btn btn-outline w-full">Talk to us</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <h2>Ready to take control of your money?</h2>
+      <p>Join 12,000+ users building better financial habits with MoneyMind AI.</p>
+      <a href="register.html" class="btn btn-primary btn-lg" data-testid="cta-band-btn">Get started — it's free</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="logo light"><span class="logo-icon"><i class="fa-solid fa-wallet"></i></span> MoneyMind <span class="logo-ai">AI</span></a>
+        <p class="muted small mt">Smart expense & budget tracking, powered by AI.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="dashboard.html">Dashboard</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Security</a></li></ul></div>
+    </div>
+    <div class="container footer-bottom"><p class="muted small">© 2026 MoneyMind AI. All rights reserved.</p></div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script>
+    // Counter animation
+    const counters = document.querySelectorAll('[data-counter]');
+    if (counters.length) {
+      counters.forEach(el => {
+        const target = +el.dataset.counter;
+        let cur = 0;
+        const step = Math.max(1, Math.floor(target / 60));
+        const i = setInterval(() => {
+          cur += step;
+          if (cur >= target) {
+            cur = target;
+            clearInterval(i);
+          }
+          el.textContent = cur.toLocaleString();
+        }, 25);
+      });
+    }
+
+    // Mobile menu
+    const hamburger = document.getElementById('hamburger');
+    if (hamburger) {
+      hamburger.addEventListener('click', () => {
+        document.querySelector('.nav-links').classList.toggle('open');
+      });
+    }
+
+    // Render success story card helper
+    function createTestimonialCard(t) {
+      const avatarChar = (t.name || 'U')[0].toUpperCase();
+      return `
+        <div class="t-card">
+          <p>"${t.text}"</p>
+          <div class="t-user">
+            <span class="t-avatar">${avatarChar}</span>
+            <div>
+              <strong>${t.name}</strong>
+              <small>${t.role}</small>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Redirect pricing and register buttons if logged in
+    const session = MM.getSession();
+    if (session && session.token) {
+      const pricingButtons = document.querySelectorAll('.pricing-grid a[href="register.html"]');
+      if (pricingButtons.length >= 3) {
+        pricingButtons[0].href = 'dashboard.html';
+        pricingButtons[0].textContent = 'Go to Dashboard';
+        
+        pricingButtons[1].href = 'checkout.html?plan=pro';
+        pricingButtons[1].textContent = 'Upgrade to Pro';
+        
+        pricingButtons[2].href = 'checkout.html?plan=business';
+        pricingButtons[2].textContent = 'Upgrade to Business';
+      }
+      
+      const authLinks = document.querySelectorAll('a[href="register.html"], a[href="login.html"]');
+      authLinks.forEach(link => {
+        if (!link.closest('.pricing-grid')) {
+          link.href = 'dashboard.html';
+          if (link.textContent.toLowerCase().includes('get started') || link.textContent.toLowerCase().includes('sign up') || link.textContent.toLowerCase().includes('log in')) {
+            link.textContent = 'Go to Dashboard';
+          }
+        }
+      });
+    }
+
+    // Fetch and render testimonials dynamically
+    fetch('/api/feedback/public')
+      .then(res => res.json())
+      .then(data => {
+        const primaryContainer = document.getElementById('dynamicTestimonials');
+        const toggleBtn = document.getElementById('toggleStoriesBtn');
+        if (!primaryContainer || !toggleBtn) return;
+
+        if (!data || data.length === 0) {
+          primaryContainer.innerHTML = `
+            <div class="t-card"><p>"I saved ₹15,000 in 2 months — the AI tips actually work."</p><div class="t-user"><span class="t-avatar">A</span><div><strong>Aarav S.</strong><small>College student</small></div></div></div>
+            <div class="t-card"><p>"Finally a budget app that doesn't feel like a spreadsheet."</p><div class="t-user"><span class="t-avatar">P</span><div><strong>Priya K.</strong><small>Freelance designer</small></div></div></div>
+            <div class="t-card"><p>"Manages my business + personal finances effortlessly."</p><div class="t-user"><span class="t-avatar">R</span><div><strong>Rohit M.</strong><small>Small business owner</small></div></div></div>
+          `;
+          return;
+        }
+
+        // Render first 3 in main container
+        const firstThree = data.slice(0, 3);
+        primaryContainer.innerHTML = firstThree.map(createTestimonialCard).join('');
+
+        // If there are more than 3 stories in total, show the link button to stories.html
+        if (data.length > 3) {
+          toggleBtn.style.display = 'inline-block';
+        }
+      })
+      .catch(err => console.error('Failed to load testimonials:', err));
+  </script>
+</body>
+</html>

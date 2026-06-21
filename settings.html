@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings – MoneyMind AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/settings.css" />
+</head>
+<body class="app-body">
+  <aside class="sidebar" id="sidebar">
+    <a href="dashboard.html" class="logo"><span class="logo-icon"><i class="fa-solid fa-wallet"></i></span> MoneyMind <span class="logo-ai">AI</span></a>
+    <nav class="side-nav">
+      <a href="dashboard.html"><i class="fa-solid fa-grid"></i> Dashboard</a>
+      <a href="expenses.html"><i class="fa-solid fa-receipt"></i> Expenses</a>
+      <a href="income.html"><i class="fa-solid fa-sack-dollar"></i> Income</a>
+      <a href="budget.html"><i class="fa-solid fa-chart-pie"></i> Budget</a>
+      <a href="goals.html"><i class="fa-solid fa-bullseye"></i> Goals</a>
+      <a href="reports.html"><i class="fa-solid fa-chart-line"></i> Reports</a>
+      <a href="settings.html" class="active"><i class="fa-solid fa-gear"></i> Settings</a>
+    </nav>
+    <button id="logoutBtn" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
+  </aside>
+  <main class="app-main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+      <div><h1>Settings</h1><p class="muted small">Personalise your MoneyMind.</p></div>
+    </header>
+
+    <section class="settings-grid">
+      <div class="panel">
+        <div class="panel-head"><h3>Profile</h3></div>
+        <form id="profileForm" class="modal-form">
+          <div class="field"><label>Full name</label><input type="text" id="profName" required data-testid="profile-name-input" /></div>
+          <div class="field"><label>Email</label><input type="email" id="profEmail" required data-testid="profile-email-input" /></div>
+          <button type="submit" class="btn btn-primary" data-testid="save-profile-btn">Save changes</button>
+        </form>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Preferences</h3></div>
+        <div class="pref-row">
+          <div><strong>Currency</strong><p class="muted small">Display amounts in your currency.</p></div>
+          <select id="prefCurrency" data-testid="currency-select">
+            <option value="INR">₹ INR</option><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option>
+          </select>
+        </div>
+        <div class="pref-row">
+          <div><strong>Dark mode</strong><p class="muted small">Switch to dark theme.</p></div>
+          <label class="switch"><input type="checkbox" id="prefDark" data-testid="dark-toggle" /><span class="slider"></span></label>
+        </div>
+        <div class="pref-row">
+          <div><strong>Notifications</strong><p class="muted small">Budget alerts and weekly summaries.</p></div>
+          <label class="switch"><input type="checkbox" id="prefNotif" checked /><span class="slider"></span></label>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Share Your Story</h3></div>
+        <form id="storyForm" class="modal-form">
+          <div class="field"><label>Your Role/Occupation</label>
+            <input type="text" id="storyRole" placeholder="e.g. College student, Freelancer" required />
+          </div>
+          <div class="field"><label>Your Story</label>
+            <textarea id="storyText" placeholder="How has MoneyMind AI helped you save or manage budgets?" required style="width: 100%; min-height: 100px; padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--line); font-family: inherit; resize: vertical; box-sizing: border-box;"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit Story</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>Subscription Plan</h3></div>
+        <div class="pref-row" style="border-bottom: none; padding-bottom: 0; align-items: flex-start; flex-direction: column; gap: 15px;">
+          <div>
+            <p>Your current tier: <strong id="planStatusText" style="text-transform: uppercase; color: var(--brand);">Free</strong></p>
+            <p class="muted small" id="planBenefitsText" style="margin-top: 5px;">Basic features enabled. AI insights are locked.</p>
+          </div>
+          <div id="planUpgradeActions" style="display: flex; gap: 10px; width: 100%; flex-wrap: wrap;">
+            <!-- Rendered by settings.js -->
+          </div>
+        </div>
+      </div>
+
+      <div class="panel danger">
+        <div class="panel-head"><h3>Danger zone</h3></div>
+        <p class="muted">Reset all data (expenses, income, budgets, goals). This cannot be undone.</p>
+        <button class="btn btn-danger" id="resetData" data-testid="reset-data-btn">Reset all data</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

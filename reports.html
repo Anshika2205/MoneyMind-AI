@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports – MoneyMind AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/reports.css" />
+  <style>
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .sidebar, .topbar, #exportReportBtn, #printReportBtn, #aiForecastArea { display: none !important; }
+      .app-main { margin-left: 0 !important; padding: 0 !important; width: 100% !important; }
+      .panel { box-shadow: none !important; border: 1px solid #e2e8f0 !important; page-break-inside: avoid; margin-bottom: 20px; background: #fff !important; }
+      canvas { max-width: 100% !important; height: auto !important; }
+    }
+  </style>
+</head>
+<body class="app-body">
+  <aside class="sidebar" id="sidebar">
+    <a href="dashboard.html" class="logo"><span class="logo-icon"><i class="fa-solid fa-wallet"></i></span> MoneyMind <span class="logo-ai">AI</span></a>
+    <nav class="side-nav">
+      <a href="dashboard.html"><i class="fa-solid fa-grid"></i> Dashboard</a>
+      <a href="expenses.html"><i class="fa-solid fa-receipt"></i> Expenses</a>
+      <a href="income.html"><i class="fa-solid fa-sack-dollar"></i> Income</a>
+      <a href="budget.html"><i class="fa-solid fa-chart-pie"></i> Budget</a>
+      <a href="goals.html"><i class="fa-solid fa-bullseye"></i> Goals</a>
+      <a href="reports.html" class="active"><i class="fa-solid fa-chart-line"></i> Reports</a>
+      <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+    </nav>
+    <button id="logoutBtn" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
+  </aside>
+  <main class="app-main">
+    <header class="topbar" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+        <div><h1>Reports & Analytics</h1><p class="muted small">Visualise your money flow.</p></div>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <button id="exportReportBtn" class="btn btn-outline" style="display: inline-flex; align-items: center; gap: 8px;"><i class="fa-solid fa-download"></i> Export Data (CSV)</button>
+        <button id="printReportBtn" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 8px;"><i class="fa-solid fa-file-pdf"></i> Save as PDF</button>
+      </div>
+    </header>
+
+    <section class="grid-2">
+      <div class="panel">
+        <div class="panel-head"><h3>Expense breakdown</h3></div>
+        <div class="chart-area">
+          <canvas id="pieChart" width="320" height="320" data-testid="pie-chart"></canvas>
+          <div id="pieLegend" class="legend"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Income vs Expense</h3></div>
+        <canvas id="barChart" width="500" height="300" data-testid="bar-chart"></canvas>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h3>Monthly spending trend</h3></div>
+      <canvas id="trendChart" width="900" height="280" data-testid="trend-chart"></canvas>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h3>Category-wise analysis</h3></div>
+      <div id="catTable"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h3><i class="fa-solid fa-brain" style="color: var(--brand);"></i> AI Expense Forecasting</h3></div>
+      <div id="aiForecastArea" style="padding: 10px 0;">
+        <!-- Filled by JS -->
+      </div>
+    </section>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>

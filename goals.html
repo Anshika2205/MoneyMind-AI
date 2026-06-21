@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Savings Goals – MoneyMind AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/goals.css" />
+</head>
+<body class="app-body">
+  <aside class="sidebar" id="sidebar">
+    <a href="dashboard.html" class="logo"><span class="logo-icon"><i class="fa-solid fa-wallet"></i></span> MoneyMind <span class="logo-ai">AI</span></a>
+    <nav class="side-nav">
+      <a href="dashboard.html"><i class="fa-solid fa-grid"></i> Dashboard</a>
+      <a href="expenses.html"><i class="fa-solid fa-receipt"></i> Expenses</a>
+      <a href="income.html"><i class="fa-solid fa-sack-dollar"></i> Income</a>
+      <a href="budget.html"><i class="fa-solid fa-chart-pie"></i> Budget</a>
+      <a href="goals.html" class="active"><i class="fa-solid fa-bullseye"></i> Goals</a>
+      <a href="reports.html"><i class="fa-solid fa-chart-line"></i> Reports</a>
+      <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+    </nav>
+    <button id="logoutBtn" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
+  </aside>
+  <main class="app-main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+      <div><h1>Savings Goals</h1><p class="muted small">Dream it, plan it, save it.</p></div>
+      <div class="topbar-right">
+        <button class="btn btn-primary" id="openAddGoal" data-testid="open-add-goal"><i class="fa-solid fa-plus"></i> New Goal</button>
+      </div>
+    </header>
+
+    <section id="goalsGrid" class="goals-grid" data-testid="goals-grid"></section>
+    <p id="goalsEmpty" class="empty hidden">No goals yet. Create your first savings goal to get started.</p>
+  </main>
+
+  <div class="modal hidden" id="goalModal">
+    <div class="modal-card">
+      <div class="modal-head"><h3 id="goalModalTitle">New Goal</h3><button class="modal-close" id="closeGoalModal">&times;</button></div>
+      <form id="goalForm" class="modal-form">
+        <input type="hidden" id="goalId" />
+        <div class="field"><label>Goal name</label><input type="text" id="goalName" required placeholder="e.g. Goa trip" data-testid="goal-name-input" /></div>
+        <div class="field"><label>Target amount (₹)</label><input type="number" id="goalTarget" min="1" required data-testid="goal-target-input" /></div>
+        <div class="field"><label>Current savings (₹)</label><input type="number" id="goalCurrent" min="0" value="0" data-testid="goal-current-input" /></div>
+        <div class="field"><label>Target date</label><input type="date" id="goalDate" /></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="cancelGoal">Cancel</button>
+          <button type="submit" class="btn btn-primary" data-testid="save-goal-btn">Save Goal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/goals.js"></script>
+</body>
+</html>

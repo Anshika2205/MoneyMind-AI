@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Income – MoneyMind AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/income.css" />
+</head>
+<body class="app-body">
+  <aside class="sidebar" id="sidebar">
+    <a href="dashboard.html" class="logo"><span class="logo-icon"><i class="fa-solid fa-wallet"></i></span> MoneyMind <span class="logo-ai">AI</span></a>
+    <nav class="side-nav">
+      <a href="dashboard.html"><i class="fa-solid fa-grid"></i> Dashboard</a>
+      <a href="expenses.html"><i class="fa-solid fa-receipt"></i> Expenses</a>
+      <a href="income.html" class="active"><i class="fa-solid fa-sack-dollar"></i> Income</a>
+      <a href="budget.html"><i class="fa-solid fa-chart-pie"></i> Budget</a>
+      <a href="goals.html"><i class="fa-solid fa-bullseye"></i> Goals</a>
+      <a href="reports.html"><i class="fa-solid fa-chart-line"></i> Reports</a>
+      <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+    </nav>
+    <button id="logoutBtn" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
+  </aside>
+  <main class="app-main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+      <div><h1>Income</h1><p class="muted small">Track all your income sources.</p></div>
+      <div class="topbar-right">
+        <button class="btn btn-primary" id="openAddInc" data-testid="open-add-income"><i class="fa-solid fa-plus"></i> Add Income</button>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="filter-bar">
+        <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="searchInc" placeholder="Search by source/note..." /></div>
+        <div class="totals">Total income: <strong id="incTotal">₹0</strong></div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" data-testid="income-table">
+          <thead><tr><th>Source</th><th>Note</th><th>Date</th><th class="right">Amount</th><th class="right">Actions</th></tr></thead>
+          <tbody id="incBody"></tbody>
+        </table>
+        <p id="incEmpty" class="empty hidden">No income recorded yet.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="incModal">
+    <div class="modal-card">
+      <div class="modal-head"><h3 id="incModalTitle">Add Income</h3><button class="modal-close" id="closeIncModal">&times;</button></div>
+      <form id="incForm" class="modal-form">
+        <input type="hidden" id="incId" />
+        <div class="field"><label>Amount (₹)</label><input type="number" id="incAmount" min="0" step="0.01" required data-testid="income-amount-input" /></div>
+        <div class="field"><label>Source</label>
+          <select id="incSource" required data-testid="income-source-select">
+            <option value="">Select</option>
+            <option>Salary</option><option>Freelance</option><option>Business</option>
+            <option>Investments</option><option>Gift</option><option>Other</option>
+          </select>
+        </div>
+        <div class="field"><label>Date</label><input type="date" id="incDate" required /></div>
+        <div class="field"><label>Note</label><input type="text" id="incNote" placeholder="e.g. Monthly salary" /></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="cancelInc">Cancel</button>
+          <button type="submit" class="btn btn-primary" data-testid="save-income-btn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/income.js"></script>
+</body>
+</html>

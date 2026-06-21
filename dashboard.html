@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – MoneyMind AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body class="app-body">
+  <aside class="sidebar" id="sidebar">
+    <a href="dashboard.html" class="logo"><span class="logo-icon"><i class="fa-solid fa-wallet"></i></span> MoneyMind <span class="logo-ai">AI</span></a>
+    <nav class="side-nav">
+      <a href="dashboard.html" class="active" data-testid="nav-dashboard"><i class="fa-solid fa-grid"></i> Dashboard</a>
+      <a href="expenses.html" data-testid="nav-expenses"><i class="fa-solid fa-receipt"></i> Expenses</a>
+      <a href="income.html" data-testid="nav-income"><i class="fa-solid fa-sack-dollar"></i> Income</a>
+      <a href="budget.html" data-testid="nav-budget"><i class="fa-solid fa-chart-pie"></i> Budget</a>
+      <a href="goals.html" data-testid="nav-goals"><i class="fa-solid fa-bullseye"></i> Goals</a>
+      <a href="reports.html" data-testid="nav-reports"><i class="fa-solid fa-chart-line"></i> Reports</a>
+      <a href="settings.html" data-testid="nav-settings"><i class="fa-solid fa-gear"></i> Settings</a>
+    </nav>
+    <button id="logoutBtn" class="logout" data-testid="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
+  </aside>
+
+  <main class="app-main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      <div>
+        <h1 id="greetUser">Welcome back</h1>
+        <p class="muted small">Here's your financial snapshot.</p>
+      </div>
+      <div class="topbar-right">
+        <a href="index.html" class="icon-btn" title="Back to Home" style="display: inline-flex; align-items: center; justify-content: center; text-decoration: none;"><i class="fa-solid fa-house"></i></a>
+        <a href="expenses.html" class="btn btn-primary" data-testid="quick-add-expense"><i class="fa-solid fa-plus"></i> Add Expense</a>
+      </div>
+    </header>
+
+    <!-- Stat cards -->
+    <section class="stat-cards">
+      <div class="stat-card">
+        <div class="sc-head"><span class="ic blue"><i class="fa-solid fa-wallet"></i></span><span class="muted small">Total Balance</span></div>
+        <h2 data-testid="stat-balance" id="statBalance">₹0</h2>
+        <p class="muted small">Across all accounts</p>
+      </div>
+      <div class="stat-card">
+        <div class="sc-head"><span class="ic green"><i class="fa-solid fa-arrow-trend-up"></i></span><span class="muted small">Total Income</span></div>
+        <h2 data-testid="stat-income" id="statIncome">₹0</h2>
+        <p class="muted small">This month</p>
+      </div>
+      <div class="stat-card">
+        <div class="sc-head"><span class="ic red"><i class="fa-solid fa-arrow-trend-down"></i></span><span class="muted small">Total Expenses</span></div>
+        <h2 data-testid="stat-expense" id="statExpense">₹0</h2>
+        <p class="muted small">This month</p>
+      </div>
+      <div class="stat-card">
+        <div class="sc-head"><span class="ic black"><i class="fa-solid fa-piggy-bank"></i></span><span class="muted small">Total Savings</span></div>
+        <h2 data-testid="stat-savings" id="statSavings">₹0</h2>
+        <p class="muted small">Income − Expenses</p>
+      </div>
+    </section>
+
+    <!-- Quick actions + AI -->
+    <section class="grid-2">
+      <div class="panel">
+        <div class="panel-head"><h3>Quick Actions</h3></div>
+        <div class="quick-grid">
+          <a href="expenses.html" class="qa"><span class="ic red"><i class="fa-solid fa-receipt"></i></span><div><strong>Add Expense</strong><p class="muted small">Log a spend</p></div></a>
+          <a href="income.html" class="qa"><span class="ic green"><i class="fa-solid fa-sack-dollar"></i></span><div><strong>Add Income</strong><p class="muted small">Log earnings</p></div></a>
+          <a href="budget.html" class="qa"><span class="ic blue"><i class="fa-solid fa-chart-pie"></i></span><div><strong>Set Budget</strong><p class="muted small">Plan the month</p></div></a>
+          <a href="goals.html" class="qa"><span class="ic black"><i class="fa-solid fa-bullseye"></i></span><div><strong>New Goal</strong><p class="muted small">Save smarter</p></div></a>
+        </div>
+      </div>
+      <div class="panel ai-panel">
+        <div class="panel-head"><h3><i class="fa-solid fa-wand-magic-sparkles"></i> AI Insights</h3><span class="pill small">Updated now</span></div>
+        <div id="aiInsights" class="ai-list" data-testid="ai-insights">
+          <!-- filled by JS -->
+        </div>
+        
+        <!-- Interactive AI Chat Advisor -->
+        <div id="aiAdvisorChatSection" style="margin-top: 20px; border-top: 1px solid var(--line); padding-top: 20px;">
+          <h4 style="margin-bottom: 12px; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-comments" style="color: var(--brand);"></i> Ask Gemini Advisor</h4>
+          <div id="aiChatWindow" style="height: 180px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; padding: 12px; background: rgba(0,0,0,0.01); border-radius: var(--radius-md); border: 1px solid var(--line); font-size: 13px;">
+            <div style="color: var(--text-muted); text-align: center; margin-top: 60px;">Ask any question about your budget or saving goals.</div>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="aiChatInput" placeholder="Ask Gemini..." style="flex: 1; padding: 8px 15px; border-radius: var(--radius-pill); border: 1px solid var(--line); font-size: 13px; outline: none; background: var(--bg-card); color: var(--text-main);" />
+            <button id="aiChatSendBtn" class="btn btn-primary" style="padding: 8px 16px; border-radius: var(--radius-pill); font-size: 13px; min-width: 45px; display: flex; align-items: center; justify-content: center;"><i class="fa-solid fa-paper-plane"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sponsored Ad Banner (Only shown to Free tier users) -->
+    <div id="premiumAdBanner" class="panel" style="margin: 20px 0; background: linear-gradient(135deg, #fef08a 0%, #fef3c7 100%); border: 1px solid #fde047; text-align: center; padding: 25px; border-radius: var(--radius-lg); display: none; box-sizing: border-box;">
+      <span class="pill" style="background: #facc15; color: #854d0e; font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 4px 10px; border-radius: var(--radius-pill); display: inline-block;">Sponsored Proposal</span>
+      <h4 style="margin: 12px 0 6px 0; color: #854d0e; font-size: 16px; font-weight: 700;">Enjoying MoneyMind? Upgrade to Remove Ads!</h4>
+      <p style="font-size: 13px; color: #a16207; margin-bottom: 18px; max-width: 500px; margin-left: auto; margin-right: auto; line-height: 1.4;">Get an ad-free clean experience, chat directly with your personalized Gemini advisor, export reports to CSV, and log unlimited budgets & goals.</p>
+      <a href="settings.html" class="btn" style="background: #854d0e; color: #fff; text-decoration: none; font-size: 12px; padding: 8px 20px; border-radius: var(--radius-pill); display: inline-block; font-weight: 700; border: none; cursor: pointer; transition: all 0.2s;">Upgrade to Pro / Business</a>
+    </div>
+
+    <!-- Recent Transactions -->
+    <section class="panel">
+      <div class="panel-head"><h3>Recent Transactions</h3><a href="expenses.html" class="link">View all <i class="fa-solid fa-arrow-right"></i></a></div>
+      <div class="table-wrap">
+        <table class="data-table" data-testid="recent-tx-table">
+          <thead><tr><th>Type</th><th>Category / Source</th><th>Note</th><th>Date</th><th class="right">Amount</th></tr></thead>
+          <tbody id="recentTxBody"></tbody>
+        </table>
+        <p id="recentEmpty" class="empty hidden">No transactions yet. Start by adding an expense or income.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Checkout – MoneyMind AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <style>
+    .checkout-container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 30px;
+    }
+    @media (max-width: 768px) {
+      .checkout-container {
+        grid-template-columns: 1fr;
+        margin: 20px auto;
+      }
+    }
+    .order-summary {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      height: fit-content;
+    }
+    .payment-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+    }
+    .plan-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+    .plan-badge.pro {
+      background: #eff6ff;
+      color: #2563eb;
+    }
+    .plan-badge.business {
+      background: #faf5ff;
+      color: #9333ea;
+    }
+    .checkout-tabs {
+      display: flex;
+      border-bottom: 2px solid var(--line);
+      margin-bottom: 25px;
+    }
+    .checkout-tab {
+      flex: 1;
+      padding: 12px 10px;
+      text-align: center;
+      background: none;
+      border: none;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      transition: all 0.2s;
+    }
+    .checkout-tab.active {
+      color: var(--text-main);
+      border-bottom: 2px solid var(--brand);
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    .qr-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin: 20px 0;
+      padding: 20px;
+      background: #f8fafc;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--line);
+    }
+    .dark .qr-container {
+      background: #1e293b;
+    }
+    .qr-image {
+      width: 180px;
+      height: 180px;
+      background: #fff;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      margin-bottom: 15px;
+    }
+    .upi-details {
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    .mock-notice {
+      background: #fffbeb;
+      color: #b45309;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      margin-bottom: 20px;
+      border: 1px solid #fef3c7;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .dark .mock-notice {
+      background: rgba(251, 191, 36, 0.1);
+      color: #f59e0b;
+      border-color: rgba(251, 191, 36, 0.2);
+    }
+  </style>
+</head>
+<body class="app-body" style="display: block;">
+  <main class="app-main" style="margin-left: 0; padding-top: 20px; width: 100%; box-sizing: border-box;">
+    <div class="container" style="max-width: 1000px;">
+      <header style="margin-bottom: 30px; text-align: center;">
+        <a href="dashboard.html" class="logo" style="display: inline-flex; font-size: 24px; margin-bottom: 10px;">
+          <span class="logo-icon"><i class="fa-solid fa-wallet"></i></span> MoneyMind <span class="logo-ai">AI</span>
+        </a>
+        <h1>Complete your upgrade</h1>
+        <p class="muted">Secure payment options powered by direct UPI.</p>
+      </header>
+
+      <div class="checkout-container">
+        <!-- Payment details -->
+        <div class="payment-panel">
+          <h3 style="margin-bottom: 15px; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-qrcode" style="color: var(--brand);"></i> Pay via UPI QR / ID</h3>
+          <p class="muted" style="font-size: 14px; margin-bottom: 20px;">Scan the QR code below using any UPI App (Google Pay, PhonePe, Paytm, BHIM) to pay directly to the creator.</p>
+
+          <div class="qr-container">
+            <img id="upiQrCode" src="" class="qr-image" alt="UPI Payment QR Code" />
+            <div class="upi-details">
+              <p>Owner UPI ID: <strong id="ownerUpiText">payment@upi</strong></p>
+              <p style="margin-top: 5px;">Amount: <strong id="upiAmountText">₹199</strong></p>
+            </div>
+          </div>
+
+          <div class="mock-notice">
+            <i class="fa-solid fa-circle-info" style="margin-top: 3px;"></i>
+            <div>
+              <strong>Verify your Transfer:</strong> Once paid, enter your Transaction ID (or any mock reference) below to instantly activate your plan.
+            </div>
+          </div>
+
+          <form id="upiVerifyForm" class="modal-form">
+            <div class="field">
+              <label>UPI Transaction ID / Ref No.</label>
+              <input type="text" placeholder="e.g. UPI123456789" required id="upiTxId" />
+            </div>
+            <button type="submit" class="btn btn-primary w-full btn-lg">
+              <i class="fa-solid fa-circle-check"></i> Submit & Verify Payment
+            </button>
+          </form>
+        </div>
+
+        <!-- Order Summary panel -->
+        <div class="order-summary">
+          <h3 style="margin-bottom: 20px; border-bottom: 1px solid var(--line); padding-bottom: 10px;">Order Summary</h3>
+          <div id="planSummary">
+            <span class="plan-badge pro" id="planBadge">Pro Plan</span>
+            <h2 id="planName" style="margin: 10px 0 5px 0;">MoneyMind Pro</h2>
+            <p class="muted" id="planDesc" style="font-size: 14px; margin-bottom: 20px;">Unlock unlimited transaction synchronization and advanced AI advisor insights.</p>
+
+            <div style="display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 15px; margin-top: 15px; font-weight: 700; font-size: 18px;">
+              <span>Total to Pay:</span>
+              <span id="planPrice" style="color: var(--brand);">₹199</span>
+            </div>
+            
+            <div style="margin-top: 30px; font-size: 13px; color: var(--text-muted); display: flex; flex-direction: column; gap: 10px;">
+              <div><i class="fa-solid fa-circle-check" style="color: #10b981; margin-right: 5px;"></i> Instant activation</div>
+              <div><i class="fa-solid fa-lock" style="color: #10b981; margin-right: 5px;"></i> Secure SSL encryption</div>
+              <div><i class="fa-solid fa-arrow-rotate-left" style="color: #10b981; margin-right: 5px;"></i> Cancel anytime in Settings</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 40px;">
+        <a href="settings.html" class="link"><i class="fa-solid fa-arrow-left"></i> Cancel and go back</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script>
+    // Tab switching
+    function switchTab(tab) {
+      document.querySelectorAll('.checkout-tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      
+      if (tab === 'card') {
+        document.querySelector('button[onclick="switchTab(\'card\')"]').classList.add('active');
+        document.getElementById('cardTab').classList.add('active');
+      } else {
+        document.querySelector('button[onclick="switchTab(\'upi\')"]').classList.add('active');
+        document.getElementById('upiTab').classList.add('active');
+      }
+    }
+  </script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

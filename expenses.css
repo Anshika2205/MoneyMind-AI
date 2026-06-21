@@ -1,0 +1,13 @@
+
+ 
+.filter-bar { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+.search-box { position: relative; flex: 1; min-width: 220px; }
+.search-box i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; }
+.search-box input { width: 100%; padding: 10px 14px 10px 38px; border-radius: 12px; border: 1px solid var(--line); font-family: inherit; font-size: 14px; background: #fff; }
+.search-box input:focus { outline: 0; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(37,99,235,.12); }
+.filter-bar select { padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); font-family: inherit; font-size: 14px; background: #fff; cursor: pointer; }
+.totals { margin-left: auto; font-size: 14px; color: var(--muted); }
+.totals strong { color: var(--ink); font-size: 16px; margin-left: 4px; }
+body.dark .totals strong { color: #f8fafc; }
+body.dark .search-box input, body.dark .filter-bar select { background: #111827; border-color: #1f2937; color: #e2e8f0; }
+ 

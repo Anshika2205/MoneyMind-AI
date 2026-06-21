@@ -1,0 +1,16 @@
+
+ 
+.chart-area { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+.legend { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 180px; }
+.legend-item { display: flex; gap: 10px; align-items: center; font-size: 14px; }
+.legend-dot { width: 12px; height: 12px; border-radius: 4px; }
+.legend-amt { margin-left: auto; font-weight: 700; }
+
+#catTable { display: flex; flex-direction: column; gap: 10px; }
+.cat-line { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.cat-line:last-child { border-bottom: 0; }
+.cat-line strong { font-weight: 600; }
+body.dark .cat-line { border-color: #1f2937; }
+
+canvas { max-width: 100%; }
+ 

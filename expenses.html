@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expenses – MoneyMind AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/expenses.css" />
+</head>
+<body class="app-body">
+  <aside class="sidebar" id="sidebar">
+    <a href="dashboard.html" class="logo"><span class="logo-icon"><i class="fa-solid fa-wallet"></i></span> MoneyMind <span class="logo-ai">AI</span></a>
+    <nav class="side-nav">
+      <a href="dashboard.html"><i class="fa-solid fa-grid"></i> Dashboard</a>
+      <a href="expenses.html" class="active"><i class="fa-solid fa-receipt"></i> Expenses</a>
+      <a href="income.html"><i class="fa-solid fa-sack-dollar"></i> Income</a>
+      <a href="budget.html"><i class="fa-solid fa-chart-pie"></i> Budget</a>
+      <a href="goals.html"><i class="fa-solid fa-bullseye"></i> Goals</a>
+      <a href="reports.html"><i class="fa-solid fa-chart-line"></i> Reports</a>
+      <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+    </nav>
+    <button id="logoutBtn" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
+  </aside>
+  <main class="app-main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+      <div><h1>Expenses</h1><p class="muted small">Track and manage every spend.</p></div>
+      <div class="topbar-right">
+        <button class="btn btn-primary" id="openAddExpense" data-testid="open-add-expense"><i class="fa-solid fa-plus"></i> Add Expense</button>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="filter-bar">
+        <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="searchExp" placeholder="Search by note..." data-testid="search-expense-input" /></div>
+        <select id="filterCat" data-testid="filter-category">
+          <option value="">All categories</option>
+          <option>Food</option><option>Transport</option><option>Shopping</option><option>Bills</option>
+          <option>Entertainment</option><option>Health</option><option>Education</option><option>Other</option>
+        </select>
+        <div class="totals">Total spent: <strong id="expTotal">₹0</strong></div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" data-testid="expense-table">
+          <thead><tr><th>Category</th><th>Note</th><th>Date</th><th class="right">Amount</th><th class="right">Actions</th></tr></thead>
+          <tbody id="expBody"></tbody>
+        </table>
+        <p id="expEmpty" class="empty hidden">No expenses yet. Click "Add Expense" to log your first.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal hidden" id="expModal" data-testid="expense-modal">
+    <div class="modal-card">
+      <div class="modal-head"><h3 id="expModalTitle">Add Expense</h3><button class="modal-close" id="closeExpModal">&times;</button></div>
+      <form id="expForm" class="modal-form">
+        <input type="hidden" id="expId" />
+        <div class="field"><label>Amount (₹)</label><input type="number" id="expAmount" min="0" step="0.01" required data-testid="expense-amount-input" /></div>
+        <div class="field"><label>Category</label>
+          <select id="expCategory" required data-testid="expense-category-select">
+            <option value="">Select</option>
+            <option>Food</option><option>Transport</option><option>Shopping</option><option>Bills</option>
+            <option>Entertainment</option><option>Health</option><option>Education</option><option>Other</option>
+          </select>
+        </div>
+        <div class="field"><label>Date</label><input type="date" id="expDate" required data-testid="expense-date-input" /></div>
+        <div class="field"><label>Note</label><input type="text" id="expNote" placeholder="e.g. Lunch with team" data-testid="expense-note-input" /></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="cancelExp">Cancel</button>
+          <button type="submit" class="btn btn-primary" data-testid="save-expense-btn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/expenses.js"></script>
+</body>
+</html>

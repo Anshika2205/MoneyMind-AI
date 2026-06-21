@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budget – MoneyMind AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/budget.css" />
+</head>
+<body class="app-body">
+  <aside class="sidebar" id="sidebar">
+    <a href="dashboard.html" class="logo"><span class="logo-icon"><i class="fa-solid fa-wallet"></i></span> MoneyMind <span class="logo-ai">AI</span></a>
+    <nav class="side-nav">
+      <a href="dashboard.html"><i class="fa-solid fa-grid"></i> Dashboard</a>
+      <a href="expenses.html"><i class="fa-solid fa-receipt"></i> Expenses</a>
+      <a href="income.html"><i class="fa-solid fa-sack-dollar"></i> Income</a>
+      <a href="budget.html" class="active"><i class="fa-solid fa-chart-pie"></i> Budget</a>
+      <a href="goals.html"><i class="fa-solid fa-bullseye"></i> Goals</a>
+      <a href="reports.html"><i class="fa-solid fa-chart-line"></i> Reports</a>
+      <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+    </nav>
+    <button id="logoutBtn" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
+  </aside>
+  <main class="app-main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+      <div><h1>Monthly Budget</h1><p class="muted small">Plan smarter, spend wisely.</p></div>
+    </header>
+
+    <section class="grid-2">
+      <div class="panel">
+        <div class="panel-head"><h3>Set Monthly Budget</h3></div>
+        <form id="budgetForm" class="budget-form">
+          <div class="field"><label>Total monthly budget (₹)</label>
+            <input type="number" id="budgetAmount" min="0" step="0.01" placeholder="e.g. 25000" required data-testid="budget-input" />
+          </div>
+          <button type="submit" class="btn btn-primary" data-testid="save-budget-btn">Save Budget</button>
+        </form>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>This Month at a Glance</h3></div>
+        <div class="budget-stats">
+          <div><span class="muted small">Budget</span><h3 id="bgBudget">₹0</h3></div>
+          <div><span class="muted small">Spent</span><h3 id="bgSpent">₹0</h3></div>
+          <div><span class="muted small">Remaining</span><h3 id="bgRemain">₹0</h3></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress"><div class="progress-bar" id="bgBar" data-testid="budget-progress"></div></div>
+          <p class="muted small" id="bgPct">0% used</p>
+        </div>
+        <div id="bgAlert" class="alert hidden" data-testid="budget-alert"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h3>Category Breakdown</h3></div>
+      <div id="catBreak" class="cat-break"></div>
+    </section>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/budget.js"></script>
+</body>
+</html>
